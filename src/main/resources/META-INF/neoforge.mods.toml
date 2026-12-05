@@ -1,0 +1,31 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "LGPL v3"
+issueTrackerURL = "https://github.com/avectus1/Despawnings-Neo/issues"
+
+[[mods]]
+modId = "despawnings"
+version = "${version}"
+displayName = "Despawnings Neo"
+authors = "Misanthropy (original), avectus1 (NeoForge port)"
+logoFile = "despawnings.png"
+description = '''Lets mobs that picked up items despawn again, and keeps entity counts under control as well! with per-chunk and per-dimension mob caps, natural-spawn limits in saturated areas, ground item and xp orb merging, and a cap on entity push interactions. Everything is configurable in config/despawnings.json.
+
+Unofficial NeoForge 1.21.1 port of Despawnings by Misanthropy.'''
+
+[[mixins]]
+config = "despawnings.mixins.json"
+
+[[dependencies.despawnings]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.despawnings]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.21.2)"
+ordering = "NONE"
+side = "BOTH"

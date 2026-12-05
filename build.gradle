@@ -1,0 +1,42 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.149'
+}
+
+version = mod_version
+group = 'com.misanthropy.despawnings'
+base { archivesName = 'despawnings-neo' }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = project.neo_version
+    runs {
+        server {
+            server()
+            programArgument '--nogui'
+        }
+    }
+    mods {
+        despawnings { sourceSet sourceSets.main }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/neoforge.mods.toml') { expand version: project.version }
+}
+
+
+tasks.matching { it.name == 'runServer' }.configureEach { standardInput = System.in }
+
+jar {
+    from('LICENSE') { rename { 'LICENSE_despawnings' } }
+}
+
+tasks.named('jar') { archiveFileName = "despawnings-neo${project.version}.jar" }

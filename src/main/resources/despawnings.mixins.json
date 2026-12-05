@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.misanthropy.despawnings.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "EnderManMixin",
+    "ExperienceOrbAccessor",
+    "ItemEntityAccessor",
+    "LivingEntityMixin",
+    "MobMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}
